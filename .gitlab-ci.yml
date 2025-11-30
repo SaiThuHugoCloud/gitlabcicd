@@ -1,0 +1,32 @@
+stages:
+  - build 
+  - test
+  - deploy
+
+#Build stage
+compile_code:
+  stage: build
+  script:
+    - echo "Building the project"
+    - mkdir build_folder
+    - echo "Compiled content" > build_folder/app.exe
+  artifacts:
+    paths:
+      - build_folder/
+
+#Test stage
+run_tests:
+  stage: test
+  script:
+    - echo "Running test"
+    - echo "Test 1 passed"
+    - echo "Test 2 passed"
+
+#Deploy stage
+deploy_app: 
+  stage: deploy
+  script:
+   - echo "Deploying to Production SVR"
+   - echo "Application is Live"
+
+ 
